@@ -1,0 +1,35 @@
+name: 报告问题
+description: 描述一次录制、回放、安装或其他使用问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: 公开反馈请使用虚构的数据和名称。请把内部系统地址、截图、原始附件和密钥留在本地。
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境
+      description: 请写灵犀版本（或提交号）、Windows 版本，以及使用网页还是桌面客户端。
+      placeholder: 例如，Windows 11、桌面客户端、灵犀版本……
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 你做了哪些操作？
+      description: 从打开灵犀开始，写出别人可以用虚构数据重复的最短步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际看到了什么？
+      description: 可以描述界面提示、任务停在哪一步，以及是否每次都发生。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你原本希望看到什么结果？
+    validations:
+      required: true

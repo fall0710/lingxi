@@ -1,0 +1,48 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows-msvc",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_PREFIX_PATH": "$env{QT6_PREFIX}" }
+    },
+    {
+      "name": "windows-native",
+      "inherits": "windows-msvc",
+      "cacheVariables": { "LINGXI_NATIVE_ONLY": "ON", "CMAKE_PREFIX_PATH": "" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-msvc-debug", "configurePreset": "windows-msvc", "configuration": "Debug" },
+    { "name": "windows-native-debug", "configurePreset": "windows-native", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-msvc-debug",
+      "configurePreset": "windows-msvc",
+      "configuration": "Debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-msvc-ci",
+      "inherits": "windows-msvc-debug",
+      "filter": { "include": { "label": "^ci$" } },
+      "execution": { "noTestsAction": "error" },
+      "environment": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "PYTHONUTF8": "1",
+        "DEEPSEEK_API_KEY": "",
+        "LINGXI_TEST_HEADED": null
+      }
+    },
+    {
+      "name": "windows-native-debug",
+      "configurePreset": "windows-native",
+      "configuration": "Debug",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

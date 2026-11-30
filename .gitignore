@@ -1,0 +1,51 @@
+# Machine-local agent skills
+/.agents/skills/
+
+# Build output and IDE settings
+/build/
+/out/
+/dist/
+/.vs/
+/CMakeUserPresets.json
+*.user
+
+# Raw business documents; only intentionally curated synthetic fixtures are public.
+*.xlsx
+*.xls
+*.xlsm
+*.pdf
+*.csv
+!/tests/fixtures/**/*.xlsx
+!/tests/fixtures/**/*.xls
+!/tests/fixtures/**/*.xlsm
+!/tests/fixtures/**/*.pdf
+!/tests/fixtures/**/*.csv
+
+# Local settings and application data
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+/.lingxi-local/
+/runs/
+/recordings/
+/private-data/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.pem
+*.pfx
+*.key
+
+# Original project briefs and local development notes, pending publication review
+/docs/01 Qt Agent 产品需求文档.md
+/docs/03 AI 开发提示词.md
+/docs/04 开发环境与 Skills.md
+/docs/Qt 桌面自动化 Agent 开发方案.md
+/docs/superpowers/plans/

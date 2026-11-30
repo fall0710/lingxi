@@ -1,0 +1,59 @@
+name: Windows CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 build and tests
+    runs-on: windows-2022
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: "1"
+      QT_VERSION: "6.8.3"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-skills.txt
+
+      - name: Install Qt for MSVC 2022 x64
+        shell: pwsh
+        run: |
+          python -m pip install aqtinstall==3.3.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $destination = Join-Path $env:RUNNER_TEMP "Qt"
+          python -m aqt install-qt windows desktop $env:QT_VERSION win64_msvc2022_64 -O $destination --archives qtbase
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "QT6_PREFIX=$destination/$env:QT_VERSION/msvc2022_64" >> $env:GITHUB_ENV
+
+      - name: Install runtime and fixture dependencies
+        run: |
+          python -m pip install -r requirements-skills.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m playwright install chromium
+
+      - name: Configure
+        run: cmake --preset windows-msvc "-DPython3_EXECUTABLE=$((Get-Command python).Source)"
+
+      - name: Build
+        run: cmake --build --preset windows-msvc-debug --parallel
+
+      - name: Test
+        run: ctest --preset windows-msvc-ci
+
+      - name: Show Qt test diagnostics on failure
+        if: failure()
+        run: |
+          if (Test-Path build/windows-msvc/skill-window.log) {
+            Get-Content -Encoding utf8 build/windows-msvc/skill-window.log
+          }

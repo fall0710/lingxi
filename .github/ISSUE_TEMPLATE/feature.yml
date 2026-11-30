@@ -1,0 +1,24 @@
+name: 建议功能
+description: 从一件想完成的工作讲起
+title: "[建议] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: 你想用灵犀完成什么工作？
+      description: 请用虚构的例子说明手里的资料、操作和希望得到的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: 现在哪一步需要你额外处理？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 怎样判断功能已经满足需要？
+      description: 例如，进入哪个状态、应读回什么结果，或在哪一步等你确认。
+    validations:
+      required: true

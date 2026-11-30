@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "versionId": "report-fixture-v1",
+  "window": "report-window",
+  "parameters": {
+    "reportDate": { "type": "date" },
+    "region": { "type": "enum", "values": ["华东", "华南"] }
+  },
+  "steps": [
+    {
+      "id": "focus-report",
+      "precondition": { "type": "windowReady" },
+      "action": "focusWindow",
+      "expect": { "type": "windowFocused" },
+      "timeoutMs": 2500
+    },
+    {
+      "id": "set-report-date",
+      "precondition": { "type": "windowReady" },
+      "action": "setValue",
+      "target": { "automationId": "1001", "controlType": "Edit" },
+      "value": { "parameter": "reportDate" },
+      "expect": { "type": "valueEquals" },
+      "timeoutMs": 2500
+    },
+    {
+      "id": "select-region",
+      "precondition": { "type": "windowReady" },
+      "action": "selectItem",
+      "target": { "automationId": "1002", "controlType": "List" },
+      "value": { "parameter": "region" },
+      "expect": { "type": "itemSelected" },
+      "timeoutMs": 2500
+    },
+    {
+      "id": "query",
+      "precondition": { "type": "windowReady" },
+      "action": "invoke",
+      "target": { "automationId": "1003", "controlType": "Button" },
+      "expect": {
+        "type": "freshResult",
+        "target": { "automationId": "1004", "controlType": "Text" }
+      },
+      "timeoutMs": 1800
+    },
+    {
+      "id": "wait-for-result",
+      "precondition": { "type": "windowReady" },
+      "action": "waitFor",
+      "expect": {
+        "type": "freshResult",
+        "target": { "automationId": "1004", "controlType": "Text" }
+      },
+      "timeoutMs": 1800
+    },
+    {
+      "id": "export-csv",
+      "precondition": { "type": "freshResult" },
+      "action": "invoke",
+      "target": { "automationId": "1005", "controlType": "Button" },
+      "expect": {
+        "type": "exportCompleted",
+        "target": { "automationId": "1006", "controlType": "Text" }
+      },
+      "onFailure": { "type": "verifyArtifact" },
+      "timeoutMs": 1600
+    },
+    {
+      "id": "verify-csv",
+      "precondition": { "type": "windowReady" },
+      "action": "verifyArtifact",
+      "expect": { "type": "artifactMatches" },
+      "timeoutMs": 1000
+    }
+  ]
+}
